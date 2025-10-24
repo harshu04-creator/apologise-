@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💔 I'm Truly Sorry 💔</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Countdown Screen */
+        #countdown-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        #countdown-number {
+            font-size: 180px;
+            color: #fff;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            animation: scaleUp 1s ease-in-out infinite;
+            text-shadow: 0 0 50px rgba(102, 126, 234, 0.8);
+        }
+
+        #countdown-text {
+            font-size: 24px;
+            color: #fff;
+            margin-top: 30px;
+            letter-spacing: 5px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        @keyframes scaleUp {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .container {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #ffd1dc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            color: #fff;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .emoji-line {
+            font-size: 60px;
+            margin: 30px 0;
+            animation: floatEmoji 3s ease-in-out infinite;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .message-card {
+            background: #fff;
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeInUp 1s ease;
+        }
+
+        .message-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #764ba2;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .message-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .message-card p {
+            font-size: 19px;
+            line-height: 1.9;
+            color: #555;
+            margin: 20px 0;
+            font-weight: 300;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .modern-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 20px 30px;
+            font-size: 17px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .modern-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .interactive-section {
+            background: #fff;
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .interactive-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #764ba2;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .promise-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin: 25px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .promise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .promise-card h3 {
+            color: #764ba2;
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .promise-card p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .final-message {
+            background: #fff;
+            padding: 60px;
+            border-radius: 30px;
+            margin: 60px 0;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .final-message h2 {
+            font-family: 'Playfair Display', serif;
+            color: #764ba2;
+            font-size: 48px;
+            margin-bottom: 35px;
+        }
+
+        .final-message p {
+            color: #555;
+            font-size: 20px;
+            line-height: 1.9;
+            margin: 25px 0;
+            font-weight: 300;
+        }
+
+        .heart {
+            font-size: 100px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            display: inline-block;
+            margin: 40px 0;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(0.9); }
+            20%, 40% { transform: scale(1.1); }
+        }
+
+        .heart:hover {
+            transform: scale(1.3);
+        }
+
+        .forgiveness-meter {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .forgiveness-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 50px; }
+            .hero-subtitle { font-size: 20px; }
+            .emoji-line { font-size: 40px; }
+            .message-card h2, .interactive-section h2 { font-size: 32px; }
+            #countdown-number { font-size: 120px; }
+            .glass-card { padding: 30px; }
+            .message-card { padding: 30px; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -10px;
+            border-radius: 50%;
+            animation: fall 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                top: 110vh;
+                transform: translateX(100px) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="countdown-screen">
+        <div id="countdown-number">3</div>
+        <div id="countdown-text">I NEED TO TELL YOU 
+             SOMETHING 💭</div>
+    </div>
+
+    <div class="container" id="main-container">
+        <div class="hero-section">
+            <div class="glass-card">
+                <h1 class="hero-title">I'm Truly Sorry</h1>
+                <p class="hero-subtitle">For everything that happened 💔</p>
+                <div class="emoji-line">😔 💔 😢 🙏 💐 🕊️ 💌 ✨</div>
+                <p style="color: white; font-size: 20px; opacity: 0.95; max-width: 700px; margin: 0 auto;">
+                    I know I messed up, and I want to make things right. 
+                    Please give me a chance to explain and apologize properly. 🙏
+                </p>
+            </div>
+        </div>
+
+        <div class="message-card">
+            <h2>Dear Dhanu,</h2>
+            <p>
+                💔 I am writing this to you with a heavy heart and deep regret. I know that my actions hurt u but...
+                </p>
+            <p>
+                suno jo bhi hua me bss chata tha ki aapko koi aanch na aaye , not a single stratch. but abb sitution hi kuch aisi hai abb ki aap meri baat smj hi nahi ree ho...!
+            </p>
+            <p>
+                😔 Looking back, I realize how thoughtless and insensitive I was. I wasn't considering 
+                your feelings, and that was completely wrong of me. You've always been there for me, 
+                and I let you down in the worst way possible. I'm genuinely sorry for causing you pain.
+            </p>
+            <p>
+                🙏 I understand that saying "sorry" isn't enough to undo what happened, but I want you 
+                to know that I deeply regret my actions. I've been thinking about everything, and I realize 
+                how much I hurt someone who means so much to me. That's something I'll have to live with.
+            </p>
+            <p>
+                💐 You are an incredible person - kind, caring, and always supportive. You deserve to be 
+                treated with respect and love, not the way I treated you. I failed to appreciate what I had, 
+                and now I understand the value of what I've lost. I'm truly, deeply sorry.
+            </p>
+            <p>
+                🕊️ I know trust isn't easily rebuilt, and I don't expect immediate forgiveness. All I'm asking 
+                is for a chance to prove that I can be better, that I can learn from my mistakes, and that 
+                I value you more than I showed. You deserve nothing but happiness, and I'm sorry I wasn't 
+                part of giving you that.
+            </p>
+        </div>
+
+        <div class="button-grid">
+            <button class="modern-btn" onclick="showReasons()">💭  true words...!</button>
+            <button class="modern-btn" onclick="showFeelings()">💌 How I Feel</button>
+            <button class="modern-btn" onclick="showHeart()">❤️ Heal My Heart</button>
+        </div>
+
+        <div class="interactive-section" id="reasons-section">
+            <h2>💭 kuch sachi baate ko sch me sch hai... like mene aaj tkk kisi se nahi bola ki vo meri bandi hai mene bss devesh se bola tha and u know about that...</h2>
+            
+            <div class="promise-card">
+                <h3>🗣️ For My Words</h3>
+                <p> aaj ke aaj me sch me aapni life me kya hora hai kisi ko nahi bataunga bss aapko and shivoy ko chod ke...</p>
+            </div>
+
+            <div class="promise-card">
+                <h3>⏰ iwon't do that again...<h3>
+                <p>aaj ke baad me kisi bhi mamle me aapke side kisi bhi tarike se nahi daraunga and na hi kisi ko kuch bolunga... </p>
+            </div>
+
+            <div class="promise-card">
+                <h3>🎭 For My Behavior</h3>
+                <p>I'm sorry jo bhi hua hai , me aisa kuch nahi sochra tha ki kuch aisa hoga...</p>
+            </div>
+            <div class="promise-card">
+                <h3>😢 For Making You Cry</h3>
+                <p>I'm sorry for every tear you shed because of me. The thought of being the reason for your 
+                   sadness breaks my heart. You should only have reasons to smile, not cry.</p>
+            </div>
+
+           <div class="promise-card">
+                <h3>💔 For Breaking Your Trust</h3>
+                <p>I'm sorry for breaking the trust you placed in me. Trust is precious and hard to earn, 
+                   and I threw it away carelessly. That's something I deeply, deeply regret.</p>
+            </div>
+
+            <div class="promise-card">
+                <h3>⏳ I Promise to Be Patient</h3>
+                <p>I promise to be patient. I understand that healing takes time, and I won't rush you. 
+                   I'll wait as long as it takes and prove through my actions that I've changed.</p>
+            </div>
+
+            <div class="promise-card">
+                <h3>💪 I Promise to Do Better</h3>
+                <p>I promise to do better in every way. I'll work on myself, my flaws, and my shortcomings. 
+                   I want to become someone worthy of your friendship and trust again.</p>
+            </div>
+
+            <div class="promise-card">
+                <h3>🌟 I Promise to Value You</h3>
+                <p>I promise to never take you for granted again. You're special, and I'll make sure you 
+                   know that through my actions every single day. You deserve appreciation and recognition.</p>
+            </div>
+        </div>
+
+        <div class="interactive-section" id="feelings-section">
+            <h2>💌 How I Truly Feel</h2>
+            <div style="padding: 20px; text-align: center;">
+                <p style="font-size: 20px; color: #555; line-height: 2; margin: 25px 0;">
+                    😔 I feel terrible about what happened. Every day I replay the events in my mind, 
+                    wishing I could turn back time and do things differently. The guilt weighs heavily on my heart.
+                </p>
+                <p style="font-size: 20px; color: #555; line-height: 2; margin: 25px 0;">
+                    💭 I constantly think about how I could have been better, kinder, and more understanding. 
+                    I miss the way things used to be between us - the laughter, the talks, the connection we had.
+                </p>
+                <p style="font-size: 20px; color: #555; line-height: 2; margin: 25px 0;">
+                    🙏 I'm genuinely remorseful and want nothing more than to make amends. I hope that 
+                    someday you'll be able to forgive me, even if things can never go back to how they were.
+                </p>
+                <p style="font-size: 20px; color: #555; line-height: 2; margin: 25px 0;">
+                    ✨ You mean a lot to me, and losing your trust and friendship has been one of the 
+                    hardest things I've experienced. I hope this apology shows you how sincere I am about fixing this.
+                </p>
+            </div>
+        </div>
+
+        <div class="interactive-section" id="heart-section">
+            <h2>❤️ Please Heal My Heart</h2>
+            <div style="text-align: center;">
+                <p style="font-size: 20px; color: #666; margin: 25px 0;">
+                    Click the broken heart to start healing... 💔
+                </p>
+                <div class="heart" onclick="healHeart(this)">💔</div>
+                <div id="heart-message" style="margin-top: 35px; font-size: 22px; color: #764ba2; font-weight: 600;"></div>
+                <div class="forgiveness-meter">
+                    <div class="forgiveness-fill" id="forgiveness-fill">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <h2>From the Bottom of My Heart 💝</h2>
+            <p>
+                I want you to know that this apology comes from a place of genuine regret and 
+                sincere desire to make things right. I'm not asking you to forget what happened, 
+                but I'm hoping you can find it in your heart to forgive me today.
+            </p>
+            <p>
+                You've taught me so much about kindness, patience, and friendship. Even though I failed 
+                to show it, I've always valued you. I'm committed to becoming a better person because of this.
+            </p>
+            <p>
+                Whatever you decide, I respect your feelings and your decision. If you need space, I'll give it. 
+                If you want to talk, I'm here. If you choose to walk away, I'll understand. You deserve peace and happiness.
+            </p>
+            <p style="font-size: 28px; font-weight: bold; color: #764ba2; margin-top: 40px;">
+                I'm truly, deeply, sincerely sorry. 🙏
+            </p>
+            <p style="font-size: 20px; color: #666; margin-top: 20px;">
+                With sincere apologies and hope,<br>
+                  i will never stop loving
+                            u...💔
+            </p>
+            <p style="font-size: 22px; color: #764ba2; margin-top: 30px; font-weight: bold;">
+                at the end ~ I hope one day we can laugh about this together again. 💕
+               ~ " I WILL WAIT..."
+                     Baby...!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let countdown = 3;
+        const countdownElement = document.getElementById('countdown-number');
+        const countdownScreen = document.getElementById('countdown-screen');
+        const mainContainer = document.getElementById('main-container');
+
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            if (countdown > 0) {
+                countdownElement.textContent = countdown;
+            } else if (countdown === 0) {
+                countdownElement.textContent = "💔";
+                setTimeout(() => {
+                    countdownScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        countdownScreen.style.display = 'none';
+                        mainContainer.style.display = 'block';
+                        createConfetti();
+                    }, 800);
+                }, 1000);
+                clearInterval(countdownInterval);
+            }
+        }, 1000);
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4'];
+            setInterval(() => {
+                for (let i = 0; i < 2; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }
+            }, 600);
+        }
+
+        function showReasons() {
+            hideAllSections();
+            document.getElementById('reasons-section').style.display = 'block';
+            document.getElementById('reasons-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showPromises() {
+            hideAllSections();
+            document.getElementById('promises-section').style.display = 'block';
+            document.getElementById('promises-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showFeelings() {
+            hideAllSections();
+            document.getElementById('feelings-section').style.display = 'block';
+            document.getElementById('feelings-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showHeart() {
+            hideAllSections();
+            document.getElementById('heart-section').style.display = 'block';
+            document.getElementById('heart-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideAllSections() {
+            document.querySelectorAll('.interactive-section').forEach(section => {
+                section.style.display = 'none';
+            });
+        }
+
+        let clickCount = 0;
+        function healHeart(element) {
+            clickCount++;
+            const messages = [
+                "Starting to heal... 💙",
+                "Getting better... 💚",
+                "Almost there... 💛",
+                "Healing complete! ❤️",
+                "Thank you for giving me a chance! 🙏✨"
+            ];
+            
+            if (clickCount <= 4) {
+                element.textContent = ['💔', '🩹', '💗', '💖', '❤️'][clickCount];
+                document.getElementById('heart-message').textContent = messages[clickCount - 1];
+                document.getElementById('forgiveness-fill').style.width = (clickCount * 25) + '%';
+                document.getElementById('forgiveness-fill').textContent = (clickCount * 25) + '%';
+            } else if (clickCount === 5) {
+                element.textContent = '❤️';
+                document.getElementById('heart-message').textContent = messages[4];
+                document.getElementById('forgiveness-fill').style.width = '100%';
+                document.getElementById('forgiveness-fill').textContent = '100% - Forgiven!';
+                
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.textContent = '❤️';
+                        heart.style.position = 'fixed';
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.top = '-50px';
+                        heart.style.fontSize = '30px';
+                        heart.style.animation = 'fall 3s linear';
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 3000);
+                    }, i * 100);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
